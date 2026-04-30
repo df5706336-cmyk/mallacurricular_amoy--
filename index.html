@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Ingeniera Favorita ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --dark-purple: #2D033B;
+            --main-purple: #810CA8;
+            --lila-vibrant: #C147E9;
+            --lila-soft: #E5B8F4;
+            --accent-pink: #FF80AB;
+            --glass-bg: rgba(255, 255, 255, 0.96);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fdfcfd 0%, #e5d9f2 100%);
+            color: var(--dark-purple);
+            min-height: 100vh;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 20px;
+            animation: fadeIn 1.2s ease;
+            width: 100%;
+        }
+
+        .hero h1 {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            color: var(--main-purple);
+            text-shadow: 2px 2px 10px rgba(129, 12, 168, 0.1);
+        }
+
+        .hero p { font-size: clamp(0.9rem, 3vw, 1.1rem); }
+
+        /* Contenedor Principal Adaptable */
+        .main-container {
+            display: flex;
+            flex-direction: column; 
+            gap: 20px;
+            width: 100%;
+            max-width: 1900px;
+            height: auto;
+        }
+
+        /* En Desktop cambia a fila */
+        @media (min-width: 1024px) {
+            .main-container {
+                flex-direction: row;
+                height: 80vh;
+            }
+            body { padding: 20px; }
+        }
+
+        /* Malla con Scroll */
+        .malla-section {
+            flex: 4;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            padding: 15px;
+            border: 4px solid white;
+            box-shadow: 0 20px 45px rgba(129, 12, 168, 0.08);
+            overflow: auto;
+            order: 2; 
+        }
+
+        @media (min-width: 1024px) {
+            .malla-section { 
+                padding: 30px; 
+                order: 1; 
+                border-radius: 40px;
+            }
+        }
+
+        .malla-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 220px);
+            gap: 15px;
+        }
+
+        .ciclo-col { display: flex; flex-direction: column; gap: 12px; }
+
+        .ciclo-label {
+            text-align: center;
+            font-weight: 700;
+            color: white;
+            background: linear-gradient(135deg, var(--main-purple), var(--lila-vibrant));
+            padding: 12px;
+            border-radius: 18px;
+            font-size: 0.9rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        /* Tarjetas */
+        .subject-card {
+            background: white;
+            border: 2px solid #f2ebf7;
+            border-radius: 20px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            min-height: 110px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .subject-card:hover { transform: translateY(-5px); border-color: var(--lila-vibrant); }
+        .subject-card.dimmed { opacity: 0.3; filter: grayscale(1); transform: scale(0.95); }
+        .subject-card.active {
+            background: var(--main-purple);
+            color: white !important;
+            border-color: var(--dark-purple);
+            opacity: 1 !important;
+            filter: none !important;
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(45, 3, 59, 0.2);
+        }
+
+        .subject-card.active .sub-code, .subject-card.active .sub-name { color: white; }
+        .sub-code { font-size: 0.7rem; font-weight: 700; color: var(--main-purple); }
+        .sub-name { font-size: 0.85rem; font-weight: 700; margin-top: 8px; color: #333; line-height: 1.2; }
+
+        /* Panel del Novio */
+        .guide-panel {
+            flex: 1;
+            width: 100%;
+            order: 1; 
+        }
+
+        @media (min-width: 1024px) {
+            .guide-panel {
+                min-width: 360px;
+                max-width: 420px;
+                order: 2;
+            }
+        }
+
+        .chat-bubble {
+            background: white;
+            border-radius: 30px;
+            padding: 25px;
+            border: 2px solid var(--lila-soft);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.04);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .avatar-area { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; }
+        .avatar-area i {
+            font-size: 1.5rem;
+            color: var(--accent-pink);
+            background: #fff0f6;
+            padding: 12px;
+            border-radius: 50%;
+        }
+
+        #message-content {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #444;
+            border-left: 4px solid var(--lila-soft);
+            padding-left: 15px;
+            margin-bottom: 15px;
+        }
+
+        .support-btn {
+            background: linear-gradient(135deg, var(--accent-pink), #ff4d94);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 18px;
+            width: 100%;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-thumb { background: var(--lila-soft); border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <h1>Hola, Mi Ingeniera Linda</h1>
+    <p>Tus 10 ciclos, paso a paso, conmigo a tu lado ❤️</p>
+</div>
+
+<div class="main-container">
+    <div class="malla-section">
+        <div class="malla-grid" id="mallaGrid"></div>
+    </div>
+
+    <div class="guide-panel">
+        <div class="chat-bubble">
+            <div class="avatar-area">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <div class="avatar-info">
+                    <b style="color:var(--main-purple)">Tu novio</b><br>
+                    <span style="font-size:0.75rem; color:#999">Siempre aquí para ti</span>
+                </div>
+            </div>
+            <div id="message-content">
+                ¡Hola, <b>bebé</b>! Aquí tienes los 10 ciclos completos de tu ingeniería. Toca cualquier materia para ver qué puertas te abre. ¡Dale con todo, <b>koalita</b>!
+            </div>
+            <button class="support-btn" onclick="darAbrazo()">
+                <i class="fa-solid fa-face-smile-beam"></i>
+                ¡Necesito un abrazo!
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const materias = [
+        // CICLO 1
+        { id: 'MAT115', name: 'Matemática I', ciclo: 1, abre: ['MAT215', 'FIR115'], msg: '¡Empezamos fuerte con las mates, <b>mi ingeniería</b>! No te preocupes, eres súper inteligente y vas a dominar estos números.' },
+        { id: 'III115', name: 'Intro. a la Ing. Industrial', ciclo: 1, abre: ['DIT215', 'LYA115'], msg: 'Aquí vas a entender por qué vas a ser la mejor ingeniera, <b>chaparrita</b>.' },
+        { id: 'DIT115', name: 'Dibujo Técnico I', ciclo: 1, abre: ['DIT215'], msg: 'Tus primeros planos... ¡seguro serán los más bonitos y ordenados, <b>linda</b>!' },
+        { id: 'IVI115', name: 'Investigación en Ing.', ciclo: 1, abre: ['FIR115'], msg: 'Para que siempre busques la verdad, como yo busco verte feliz cada día.' },
+        { id: 'PYR115', name: 'Psicología Laboral', ciclo: 1, abre: ['RES115'], msg: 'Vas a aprender a tratar con la gente, algo que ya haces de maravilla con tu carisma.' },
+
+        // CICLO 2
+        { id: 'MAT215', name: 'Matemática II', ciclo: 2, abre: ['MAT315', 'FIR215'], msg: 'Integrales... sumando momentos lindos para nuestra historia, <b>bebé</b>.' },
+        { id: 'FIR115', name: 'Física I', ciclo: 2, abre: ['FIR215', 'SDS115'], msg: 'Energía y fuerza, lo que tú me das cada vez que me sonríes, <b>koalita</b>.' },
+        { id: 'DIT215', name: 'Dibujo Técnico II', ciclo: 2, abre: ['TIR115'], msg: 'Subiendo de nivel en el dibujo. ¡Eres una artista de la ingeniería!' },
+        { id: 'QTR115', name: 'Química Técnica', ciclo: 2, abre: ['TIR115'], msg: 'Nuestra química es mejor, pero esta te va a servir mucho en la planta.' },
+        { id: 'RES115', name: 'Responsabilidad Social', ciclo: 2, abre: ['FAD115'], msg: 'Ética y valores, los que te hacen la mujer increíble que eres.' },
+
+        // CICLO 3
+        { id: 'MAT315', name: 'Matemática III', ciclo: 3, abre: ['MAT415', 'FIR315', 'PYE115'], msg: 'Ya casi terminas el bloque de mates fuertes. ¡Dale que tú puedes!' },
+        { id: 'FIR215', name: 'Física II', ciclo: 3, abre: ['DIN115', 'MEF115'], msg: 'Más física, pero para ti esto es pan comido, <b>mi amor</b>.' },
+        { id: 'LYA115', name: 'Lógica y Algoritmos', ciclo: 3, abre: ['PYE115'], msg: 'Aprender a pensar como ingeniera. ¡Te vas a ver hermosa programando!' },
+        { id: 'SDS115', name: 'Sólidos Deformables', ciclo: 3, abre: ['DIN115', 'TIR215'], msg: 'Resistencia de materiales. ¡Fuerte como tu voluntad!' },
+        { id: 'OFI115', name: 'Ofimática y Software', ciclo: 3, abre: ['IEC115'], msg: 'Para que seas una pro con todas las herramientas, <b>linda</b>.' },
+
+        // CICLO 4
+        { id: 'MAT415', name: 'Matemática IV', ciclo: 4, abre: ['MEF115'], msg: '¡LA ÚLTIMA MATE! Celebrémoslo cuando la pases, <b>mi vida</b>.' },
+        { id: 'FIR315', name: 'Física III', ciclo: 4, abre: ['EFE115'], msg: 'Electricidad... ¡la chispa que hay entre nosotros es mayor que cualquier circuito!' },
+        { id: 'DIN115', name: 'Dinámica', ciclo: 4, abre: ['EFE115'], msg: 'Todo en movimiento, como mi corazón cuando te veo.' },
+        { id: 'TIR115', name: 'Tecnología Industrial I', ciclo: 4, abre: ['TIR215'], msg: 'Entrando al mundo de las máquinas. ¡Dales con todo!' },
+        { id: 'FAD115', name: 'Fund. de Administración', ciclo: 4, abre: ['GCA115'], msg: 'Administrando tu futuro brillante, <b>chaparrita</b>.' },
+
+        // CICLO 5
+        { id: 'PYE115', name: 'Probabilidad y Est.', ciclo: 5, abre: ['IOP115', 'GCA115'], msg: 'La probabilidad de que te ame es 100%, sin margen de error.' },
+        { id: 'MEF115', name: 'Mecánica de Fluidos', ciclo: 5, abre: ['SSO115'], msg: 'Fluyendo como nuestro amor, <b>linda</b>.' },
+        { id: 'EFE115', name: 'Eficiencia Energética', ciclo: 5, abre: ['TIR315'], msg: 'Ahorrando energía para lo que de verdad importa: nosotros.' },
+        { id: 'TIR215', name: 'Tecnología Industrial II', ciclo: 5, abre: ['TIR315', 'SSO115'], msg: 'Más procesos, más conocimiento. ¡Vas volando!' },
+        { id: 'FDE115', name: 'Fund. de Economía', ciclo: 5, abre: ['IEC115'], msg: 'Entendiendo cómo funciona el mundo, <b>mi amor</b>.' },
+
+        // CICLO 6
+        { id: 'IOP115', name: 'Invest. Operaciones I', ciclo: 6, abre: ['IOP215'], msg: 'Modelando soluciones. ¡Eres la mejor estratega!' },
+        { id: 'GCA115', name: 'Gestión de Calidad', ciclo: 6, abre: ['ADO115'], msg: 'Porque tú eres de calidad premium en todo, <b>bebé</b>.' },
+        { id: 'SSO115', name: 'Seguridad y Salud', ciclo: 6, abre: ['GCH115'], msg: 'Siempre cuidada, <b>koalita</b>. Tu bienestar es lo primero.' },
+        { id: 'TIR315', name: 'Tecnología Industrial III', ciclo: 6, abre: ['IMT115'], msg: 'Cerrando el ciclo de tecnología. ¡Ya casi eres ingeniera!' },
+        { id: 'IEC115', name: 'Ingeniería Económica', ciclo: 6, abre: ['IOP215', 'CIC115'], msg: 'Invirtiendo en tu éxito futuro.' },
+
+        // CICLO 7
+        { id: 'IOP215', name: 'Invest. Operaciones II', ciclo: 7, abre: ['GCS115'], msg: '¡Ya dominas la estrategia! No hay problema que no puedas resolver.' },
+        { id: 'IMT115', name: 'Ingeniería de Métodos', ciclo: 7, abre: ['DIP115', 'GCS115', 'MMT115'], msg: 'Eficiencia pura, como tu forma de alcanzar tus metas.' },
+        { id: 'ADO115', name: 'Análisis Organizacional', ciclo: 7, abre: ['MER115'], msg: 'Diseñando las mejores estructuras, <b>amor</b>.' },
+        { id: 'GCH115', name: 'Gestión de Cap. Humano', ciclo: 7, abre: [], msg: 'Liderando con el corazón, que es lo que mejor haces.' },
+        { id: 'CIC115', name: 'Contabilidad y Costos', ciclo: 7, abre: ['ADF115'], msg: 'Llevando las cuentas de tu éxito.' },
+
+        // CICLO 8
+        { id: 'GCS115', name: 'Gestión de Suministros', ciclo: 8, abre: ['LOG115', 'GPR115'], msg: 'Que nunca nos falte nada, especialmente tus besos.' },
+        { id: 'DIP115', name: 'Distribución en Planta', ciclo: 8, abre: ['FEP115', 'IPI115'], msg: 'Todo en su lugar, como tú en mi vida.' },
+        { id: 'MMT115', name: 'Medida del Trabajo', ciclo: 8, abre: [], msg: 'Calculando el esfuerzo que te llevará a la cima.' },
+        { id: 'MER115', name: 'Mercadeo', ciclo: 8, abre: ['IDS115', 'FEP115'], msg: '¡Vendiendo tus ideas brillantes, <b>linda</b>!' },
+        { id: 'ADF115', name: 'Admin. Financiera', ciclo: 8, abre: ['PPR115', 'FEP115'], msg: 'Manejando las finanzas de tu futuro imperio.' },
+
+        // CICLO 9
+        { id: 'LOG115', name: 'Logística', ciclo: 9, abre: ['SGA115'], msg: '¡En la recta final! La logística de tu éxito está lista.' },
+        { id: 'GPR115', name: 'Gestión de Producción', ciclo: 9, abre: ['GEM115', 'SGA115', 'PTG115'], msg: 'Produciendo una vida maravillosa juntos, <b>bebé</b>.' },
+        { id: 'FEP115', name: 'Formulación Proyectos', ciclo: 9, abre: ['GIP115', 'GPT115', 'PTG115'], msg: 'Haciendo realidad tus sueños.' },
+        { id: 'IDS115', name: 'Ingeniería de Sistemas', ciclo: 9, abre: ['GIP115'], msg: 'Todo conectado, como nosotros dos.' },
+        { id: 'LPR115', name: 'Legislación Profesional', ciclo: 9, abre: ['GEM115', 'PTG115'], msg: 'Conociendo las reglas para romperlas con éxito.' },
+
+        // CICLO 10
+        { id: 'GIP115', name: 'Gestión de Proyectos', ciclo: 10, abre: [], msg: '¡EL ÚLTIMO CICLO! Eres mi orgullo más grande.' },
+        { id: 'GEM115', name: 'Gestión Empresarial', ciclo: 10, abre: [], msg: 'Lista para mandar en el mundo, <b>mi ingeniería</b>.' },
+        { id: 'PTG115', name: 'Protocolo de Grado', ciclo: 10, abre: [], msg: '¡LO LOGRASTE! Ya casi te veo con ese título. ¡TE AMO! 🎓❤️' }
+    ];
+
+    const grid = document.getElementById('mallaGrid');
+    const msgArea = document.getElementById('message-content');
+
+    function renderMalla() {
+        for (let i = 1; i <= 10; i++) {
+            const col = document.createElement('div');
+            col.className = 'ciclo-col';
+            col.innerHTML = `<div class="ciclo-label">Ciclo ${i}</div>`;
+            
+            materias.filter(m => m.ciclo === i).forEach(m => {
+                const card = document.createElement('div');
+                card.className = 'subject-card';
+                card.id = m.id;
+                card.innerHTML = `
+                    <div class="sub-code">${m.id}</div>
+                    <div class="sub-name">${m.name}</div>
+                `;
+                card.onclick = () => {
+                    document.querySelectorAll('.subject-card').forEach(c => {
+                        c.classList.remove('active', 'unlocked', 'dimmed');
+                        c.classList.add('dimmed');
+                    });
+                    card.classList.remove('dimmed');
+                    card.classList.add('active');
+                    m.abre.forEach(aid => {
+                        const target = document.getElementById(aid);
+                        if(target) {
+                            target.classList.remove('dimmed');
+                            target.classList.add('unlocked');
+                        }
+                    });
+                    msgArea.style.opacity = 0;
+                    setTimeout(() => {
+                        msgArea.innerHTML = m.msg + `<br><br><span style="color:var(--main-purple); font-size: 0.85rem; font-weight:700;">✨ Al pasarla desbloqueas: ${m.abre.length > 0 ? m.abre.join(', ') : '¡El camino al título!'}</span>`;
+                        msgArea.style.opacity = 1;
+                    }, 200);
+                };
+                col.appendChild(card);
+            });
+            grid.appendChild(col);
+        }
+    }
+
+    function darAbrazo() {
+        const frases = [
+            "¡Respira hondo, amor! Eres capaz de pasar este parcial y mil más. ❤️",
+            "Si te sientes cansada, descansa, pero no te rindas. ¡Yo creo en ti! 🐨",
+            "Eres la ingeniera más inteligente del mundo. ¡Dale con todo! ✨",
+            "Siente mi abrazo... ¡todo va a salir bien! 🫂",
+            "¡Ya falta menos para verte graduada! 🎓"
+        ];
+        alert(frases[Math.floor(Math.random() * frases.length)]);
+    }
+
+    renderMalla();
+</script>
+</body>
+</html>
